@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACADEXA | Student Management</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">A</div>
+            <div>
+                <h2>ACADEXA</h2>
+                <small>Student Management</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <button class="nav-btn active" data-page="dashboard">⌂ Dashboard</button>
+            <button class="nav-btn" data-page="register">＋ Register Student</button>
+            <button class="nav-btn" data-page="records">▤ Student Records</button>
+            <button class="nav-btn" data-page="about">ⓘ About Project</button>
+            <button class="nav-btn" data-page="source">⌘ Java Source</button>
+            <button class="nav-btn" data-page="contact">✉ Contact</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span>ACADEXA</span>
+            <small>Empowering Students.<br>Organizing Excellence.</small>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">STUDENT INFORMATION PORTAL</p>
+                <h1 id="pageHeading">Dashboard</h1>
+            </div>
+            <div class="top-tag">● System Online</div>
+        </header>
+
+        <section id="dashboard" class="page active">
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow">WELCOME TO ACADEXA</p>
+                    <h2>Manage student information<br>with clarity and confidence.</h2>
+                    <p>A simple and organized student record management system.</p>
+                    <button class="primary-btn" data-go="register">＋ Add New Student</button>
+                </div>
+                <div class="welcome-mark">A</div>
+            </div>
+
+            <div class="stats">
+                <article class="stat-card">
+                    <span>Total Students</span>
+                    <h2 id="totalStudents">0</h2>
+                    <small>Registered student profiles</small>
+                </article>
+                <article class="stat-card">
+                    <span>Available Records</span>
+                    <h2 id="recordCount">0</h2>
+                    <small>Saved student records</small>
+                </article>
+                <article class="stat-card">
+                    <span>Storage Capacity</span>
+                    <h2>1000</h2>
+                    <small>Maximum student records</small>
+                </article>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">LATEST ENTRIES</p>
+                        <h3>Recently Registered Students</h3>
+                    </div>
+                    <button class="outline-btn" data-go="records">View All</button>
+                </div>
+                <div id="recentStudents" class="recent-list">
+                    <p class="empty">No students registered yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="register" class="page">
+            <div class="section-intro">
+                <p class="eyebrow">STUDENT DETAILS</p>
+                <h2 id="formHeading">Register a New Student</h2>
+                <p>Enter the student's information below.</p>
+            </div>
+
+            <form id="studentForm" class="panel">
+                <input type="hidden" id="originalUsn">
+
+                <h3 class="form-section-title">Personal Information</h3>
+
+                <div class="form-grid">
+                    <label>USN *
+                        <input id="usn" required placeholder="Enter student USN">
+                    </label>
+                    <label>Full Name *
+                        <input id="name" required placeholder="Enter full name">
+                    </label>
+                    <label>Age
+                        <input id="age" type="number" min="1" max="100" placeholder="Age">
+                    </label>
+                    <label>Gender
+                        <select id="gender">
+                            <option value="">Select gender</option>
+                            <option>Female</option>
+                            <option>Male</option>
+                            <option>Other</option>
+                            <option>Prefer not to say</option>
+                        </select>
+                    </label>
+                    <label>Father's Name
+                        <input id="father" placeholder="Father's name">
+                    </label>
+                    <label>Mother's Name
+                        <input id="mother" placeholder="Mother's name">
+                    </label>
+                </div>
+
+                <h3 class="form-section-title">Academic Information</h3>
+
+                <div class="form-grid">
+                    <label>Department
+                        <input id="department" placeholder="Example: AIML">
+                    </label>
+                    <label>Semester
+                        <select id="semester">
+                            <option value="">Select semester</option>
+                            <option>1</option><option>2</option>
+                            <option>3</option><option>4</option>
+                            <option>5</option><option>6</option>
+                            <option>7</option><option>8</option>
+                        </select>
+                    </label>
+                    <label>Marks
+                        <input id="marks" type="number" min="0" max="100" placeholder="Enter marks">
+                    </label>
+                </div>
+
+                <h3 class="form-section-title">Contact Information</h3>
+
+                <div class="form-grid">
+                    <label>Phone Number
+                        <input id="phone" type="tel" placeholder="Enter phone number">
+                    </label>
+                    <label>Email Address
+                        <input id="email" type="email" placeholder="Enter email address">
+                    </label>
+                    <label class="full">Address
+                        <textarea id="address" rows="3" placeholder="Enter complete address"></textarea>
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn" id="saveBtn">Save Student</button>
+                    <button type="reset" class="outline-btn" id="resetBtn">Clear Form</button>
+                    <button type="button" class="outline-btn hidden" id="cancelEdit">Cancel Edit</button>
+                </div>
+                <p id="formMessage" class="message"></p>
+            </form>
+        </section>
+
+        <section id="records" class="page">
+            <div class="section-intro">
+                <p class="eyebrow">STUDENT DATABASE</p>
+                <h2>Student Records</h2>
+                <p>Search, view, edit and manage registered student information.</p>
+            </div>
+
+            <div class="panel">
+                <div class="records-toolbar">
+                    <input id="searchStudent" placeholder="Search by name, USN or department...">
+                    <span id="recordTotal" class="record-total">0 records</span>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>USN</th>
+                                <th>Student Name</th>
+                                <th>Department</th>
+                                <th>Semester</th>
+                                <th>Phone</th>
+                                <th>Marks</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentRecords">
+                            <tr><td colspan="7" class="empty">Loading records...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="page">
+            <div class="panel about-panel">
+                <p class="eyebrow">ABOUT THE SYSTEM</p>
+                <h2>ACADEXA</h2>
+                <h3>Empowering Students. Organizing Excellence.</h3>
+                <p>ACADEXA is a Java-based Student Management System developed to organize and manage student information through a simple web interface.</p>
+
+                <div class="about-grid">
+                    <div><strong>Frontend</strong><span>HTML, CSS, JavaScript</span></div>
+                    <div><strong>Backend</strong><span>Java</span></div>
+                    <div><strong>Storage</strong><span>Java file serialization</span></div>
+                    <div><strong>Capacity</strong><span>Up to 1000 student records</span></div>
+                </div>
+
+                <h3>Key Features</h3>
+                <ul>
+                    <li>Student registration and record management</li>
+                    <li>Search and update student information</li>
+                    <li>Delete unwanted records</li>
+                    <li>Persistent local data storage</li>
+                    <li>Duplicate USN validation</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="source" class="page">
+            <div class="panel">
+                <p class="eyebrow">PROJECT TECHNOLOGY</p>
+                <h2>Java Source Overview</h2>
+                <p>ACADEXA uses Java's built-in HTTP server to receive requests from the website, process student information and save records locally.</p>
+                <div class="source-card">
+                    <h3>StudentServer.java</h3>
+                    <p>Handles the server, student registration, searching data, editing, deleting and persistent storage.</p>
+                </div>
+                <div class="source-card">
+                    <h3>students.dat</h3>
+                    <p>Stores the registered student records on the computer using Java object serialization.</p>
+                </div>
+                <div class="source-card">
+                    <h3>app.js</h3>
+                    <p>Connects the website interface to the Java backend.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="page">
+            <div class="panel">
+                <p class="eyebrow">PROJECT INFORMATION</p>
+                <h2>Contact & Project Details</h2>
+                <p><strong>Project:</strong> ACADEXA – Student Management System</p>
+                <p><strong>Developed by:</strong> Sanjana K J</p>
+                <p><strong>Department:</strong> Artificial Intelligence and Machine Learning</p>
+                <p><strong>Course:</strong> Bachelor of Engineering</p>
+                <p><strong>College:</strong> AMC Engineering College</p>
+            </div>
+        </section>
+
+        <footer>© 2026 ACADEXA. Student Management System.</footer>
+    </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
